@@ -18,7 +18,7 @@ Authors@R: c(
         )
 Imports: bookdown, knitr (>= 1.30), rmarkdown (>= 2.18), stats, utils, yaml,
     BiocManager
-Suggests: BiocGenerics, RUnit, htmltools, quarto
+Suggests: BiocGenerics, RUnit, htmltools, quarto, tinytex
 biocViews: Software
 License: Artistic-2.0
 VignetteBuilder: knitr, BiocStyle

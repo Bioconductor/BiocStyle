@@ -1,4 +1,13 @@
+## PDF rendering needs LaTeX; r-universe's macOS and Windows runners have none.
+.pdf_skip_without_latex <- function() {
+    has_latex <- (requireNamespace("tinytex", quietly = TRUE) &&
+                  tinytex::is_tinytex()) || nzchar(Sys.which("pdflatex"))
+    if (!has_latex)
+        DEACTIVATED("no LaTeX installation found")
+}
+
 test_pdf_document <- function() {
+  .pdf_skip_without_latex()
   filename <- rmarkdown::draft(tempfile(fileext = ".Rmd"), edit = FALSE,
                                template="pdf_document", package = "BiocStyle")
   lines <- BiocStyle:::readUTF8(filename)
@@ -10,6 +19,7 @@ test_pdf_document <- function() {
 }
 
 test_pdf_document_uncaptioned_table <- function() {
+  .pdf_skip_without_latex()
   ## Regression test for https://github.com/Bioconductor/BiocStyle/issues/116
   ##
   ## Starting with pandoc 3.8.1, an uncaptioned table is typeset by emitting
@@ -48,6 +58,7 @@ test_pdf_document_uncaptioned_table <- function() {
 }
 
 test_pdf_document_csl_citation <- function() {
+  .pdf_skip_without_latex()
   ## Regression test for https://github.com/Bioconductor/BiocStyle/issues/94
   ##
   ## pandoc >= 3.1.8 emits \citeproc{} and \bibitem inside a list-based
@@ -94,6 +105,7 @@ test_pdf_document_patch_latex_output <- function() {
 }
 
 test_pdf_document_output_file <- function() {
+  .pdf_skip_without_latex()
   ## Regression test for https://github.com/Bioconductor/BiocStyle/issues/93
   ##
   ## When 'output_file' ends in '.pdf', rmarkdown::render() runs LaTeX on the
@@ -144,6 +156,7 @@ test_pdf_document_output_file <- function() {
 }
 
 test_pdf_document_keep_md <- function() {
+  .pdf_skip_without_latex()
   ## Regression test for https://github.com/Bioconductor/BiocStyle/issues/106
   checkTrue(BiocStyle::pdf_document(keep_md = TRUE)$keep_md)
   checkTrue(!BiocStyle::pdf_document()$keep_md)

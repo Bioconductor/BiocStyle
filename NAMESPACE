@@ -20,22 +20,26 @@ export(use_vignette_html)
 export(use_vignette_pdf)
 export(use_vignette_quarto)
 importFrom(BiocManager,version)
-importFrom(knitr,current_input)
-importFrom(knitr,hook_pdfcrop)
-importFrom(knitr,hook_plot_md)
-importFrom(knitr,hook_plot_tex)
-importFrom(knitr,knit_hooks)
-importFrom(knitr,knit_theme)
-importFrom(knitr,opts_chunk)
-importFrom(knitr,opts_hooks)
-importFrom(knitr,opts_knit)
-importFrom(knitr,set_header)
-importFrom(rmarkdown,draft)
-importFrom(rmarkdown,knitr_options)
-importFrom(rmarkdown,metadata)
-importFrom(rmarkdown,output_format)
-importFrom(rmarkdown,pandoc_available)
-importFrom(rmarkdown,pandoc_version)
+importFrom(knitr,
+  current_input,
+  hook_pdfcrop,
+  hook_plot_md,
+  hook_plot_tex,
+  knit_hooks,
+  knit_theme,
+  opts_chunk,
+  opts_hooks,
+  opts_knit,
+  set_header
+)
+importFrom(rmarkdown,
+  draft,
+  knitr_options,
+  metadata,
+  output_format,
+  pandoc_available,
+  pandoc_version
+)
 importFrom(stats,setNames)
 importFrom(utils,packageVersion)
 importFrom(yaml,yaml.load)

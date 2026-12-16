@@ -4,3 +4,8 @@
 # Quarto extension copy and LaTeX style file left by previewing vignettes
 /vignettes/_extensions/
 /vignettes/Bioconductor.sty
+
+# RStudio files
+.Rproj.user/
+*.Rproj
+.Rhistory

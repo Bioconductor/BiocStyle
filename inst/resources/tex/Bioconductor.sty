@@ -279,6 +279,12 @@
  \let\SOUL@ulcolor\SOUL@hlcolor
  \SOUL@ulpreamble
 }
+% soul measures each word in a \vbox that is ended by the \par TeX inserts at
+% its closing brace. longtable sets \par to \@empty in its cells, so that
+% paragraph never ends and TeX loops forever (inline code in a pandoc table).
+% Restore the primitive \par inside soul's measuring box.
+\patchcmd\SOUL@doword{\everypar{}}{\let\par\@@par\everypar{}}
+  {}{\errmessage{Cannot patch \protect\SOUL@doword}}
 \makeatother
 %
 % override knitr color definitions

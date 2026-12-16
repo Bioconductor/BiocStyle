@@ -1,3 +1,14 @@
+CHANGES IN VERSION 2.44.0
+------------------------
+
+BUG FIXES
+
+    o Fixed LaTeX hanging forever on inline code inside a table (a
+    longtable, as written by pandoc) in BiocStyle::pdf_document and the
+    Quarto PDF format, with any LaTeX engine. soul's inline code
+    highlighting never ended its measuring paragraph because longtable
+    disables \par in its cells.
+
 CHANGES IN VERSION 2.30.0
 ------------------------
 

@@ -17,29 +17,34 @@ test_pdf_document_uncaptioned_table <- function() {
   ## 'table' counter. BiocStyle's frozen copy of the pandoc LaTeX template
   ## did not define that counter, causing compilation to fail with
   ## "! LaTeX Error: No counter '' defined." (see jgm/pandoc#11201).
-  rmd <- c(
-    '---',
-    'title: "Uncaptioned table"',
-    'output:',
-    '  BiocStyle::pdf_document:',
-    '    latex_engine: lualatex',
-    '---',
-    '',
-    'An uncaptioned Markdown pipe table, with no R code involved at all:',
-    '',
-    '| File type | Suggested function     |',
-    '| ----------| ---------------------- |',
-    '| CSV       | `readr::read_csv()`    |',
-    '| TSV       | `readr::read_tsv()`    |',
-    '| SPSS      | `haven::read_spss()`   |',
-    '| xls/xlsx  | `readxl::read_excel()` |'
-  )
-  filename <- tempfile(fileext = ".Rmd")
-  writeLines(rmd, filename)
-  output_file <- tempfile(fileext = ".pdf")
-  rmarkdown::render(filename, output_file = output_file, quiet = TRUE)
-  checkTrue(file.exists(output_file))
-  unlink(c(filename, output_file))
+  ##
+  ## The inline code in the table also checks that soul's highlighting does
+  ## not loop forever inside a longtable cell, with any LaTeX engine.
+  for (engine in c("pdflatex", "lualatex")) {
+    rmd <- c(
+      '---',
+      'title: "Uncaptioned table"',
+      'output:',
+      '  BiocStyle::pdf_document:',
+      paste0('    latex_engine: ', engine),
+      '---',
+      '',
+      'An uncaptioned Markdown pipe table, with no R code involved at all:',
+      '',
+      '| File type | Suggested function     |',
+      '| ----------| ---------------------- |',
+      '| CSV       | `readr::read_csv()`    |',
+      '| TSV       | `readr::read_tsv()`    |',
+      '| SPSS      | `haven::read_spss()`   |',
+      '| xls/xlsx  | `readxl::read_excel()` |'
+    )
+    filename <- tempfile(fileext = ".Rmd")
+    writeLines(rmd, filename)
+    output_file <- tempfile(fileext = ".pdf")
+    rmarkdown::render(filename, output_file = output_file, quiet = TRUE)
+    checkTrue(file.exists(output_file), engine)
+    unlink(c(filename, output_file))
+  }
 }
 
 test_pdf_document_csl_citation <- function() {

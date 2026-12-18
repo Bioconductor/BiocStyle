@@ -33,6 +33,10 @@
 #' \code{\link[BiocStyle]{md_document}}
 #' @examples
 #' 
+#' ## a format object, as rmarkdown::render() takes it
+#' fmt <- BiocStyle::html_document(toc = FALSE)
+#' class(fmt)
+#' 
 #' \dontrun{
 #' 
 #' # simple invocation

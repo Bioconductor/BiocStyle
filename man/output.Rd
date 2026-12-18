@@ -18,6 +18,9 @@ output format, e.g. figure settings.
 }
 \examples{
 
+## NULL outside of a document being rendered
+output()
+
 \dontrun{
 ## Switch between SVG and PDF figures depending on document output format
 knitr::opts_chunk$set(

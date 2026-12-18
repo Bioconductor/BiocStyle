@@ -62,6 +62,10 @@ additional details on using the format,
 }
 \examples{
 
+## a format object, as rmarkdown::render() takes it
+fmt <- BiocStyle::html_document(toc = FALSE)
+class(fmt)
+
 \dontrun{
 
 # simple invocation

@@ -58,6 +58,10 @@ Markdown v2.
 }
 \examples{
 
+## a format object, as rmarkdown::render() takes it
+fmt <- BiocStyle::pdf_document(toc = FALSE)
+class(fmt)
+
 \dontrun{
 
 # simple invocation

@@ -96,7 +96,11 @@
         message("no pdftools or pdftotext, skipping PDF text check: ", what)
         return(invisible())
     }
-    checkTrue(grepl(pattern, txt, perl = TRUE),
+    ## Text extractors differ in the spaces around superscripts and in the glyphs
+    ## they emit (poppler on Windows drops both), so match spaces and \\W+ loosely.
+    loose <- gsub(" ", "\\s*", gsub("\\W+", "\\W*", pattern, fixed = TRUE),
+                  fixed = TRUE)
+    checkTrue(grepl(loose, txt, perl = TRUE),
               msg = sprintf("PDF text %s (pattern: %s; text: %s)", what, pattern,
                             substr(txt, 1, 400)))
 }

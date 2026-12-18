@@ -52,11 +52,12 @@ test_pdf_document_uncaptioned_table <- function() {
     writeLines(rmd, filename)
     output_file <- tempfile(fileext = ".pdf")
     tryCatch(
-      rmarkdown::render(filename, output_file = output_file, quiet = TRUE),
+      rmarkdown::render(filename, output_file = output_file, quiet = TRUE,
+                        clean = FALSE),
       error = function(e) {
-        log <- sub("[.]Rmd$", ".log", filename)
-        if (file.exists(log))
-          message(paste(tail(readLines(log), 40), collapse = "\n"))
+        logs <- list.files(dirname(filename), "[.]log$", full.names = TRUE)
+        for (log in logs)
+          message("==> ", log, "\n", paste(tail(readLines(log), 60), collapse = "\n"))
         stop(engine, ": ", conditionMessage(e), call. = FALSE)
       })
     checkTrue(file.exists(output_file), engine)

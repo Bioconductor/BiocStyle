@@ -281,6 +281,9 @@ doc_date <- function() {
 #' @author Andrzej Oleś <andrzej.oles@@embl.de>, 2016
 #' @examples
 #' 
+#' ## NULL outside of a document being rendered
+#' output()
+#' 
 #' \dontrun{
 #' ## Switch between SVG and PDF figures depending on document output format
 #' knitr::opts_chunk$set(

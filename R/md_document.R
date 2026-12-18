@@ -16,6 +16,10 @@
 #' \code{\link[BiocStyle]{pdf_document}}
 #' @examples
 #' 
+#' ## a format object, as rmarkdown::render() takes it
+#' fmt <- BiocStyle::md_document()
+#' class(fmt)
+#' 
 #' \dontrun{
 #' 
 #' rmarkdown::render("input.Rmd", BiocStyle::md_document())

@@ -3,7 +3,7 @@ Title: Standard styles for vignettes and other Bioconductor documents
 Description: Provides standard formatting styles for Bioconductor PDF
     and HTML documents. Package vignettes illustrate use and
     functionality.
-Version: 2.43.2
+Version: 2.43.3
 Authors@R: c(
         person("Andrzej", "Oleś", role = "aut",
             comment = c(ORCID = "0000-0003-0285-2787")
@@ -19,7 +19,7 @@ Authors@R: c(
 Imports: bookdown, knitr (>= 1.30), rmarkdown (>= 2.18), stats, utils, yaml,
     BiocManager
 Suggests: BiocGenerics, RUnit, htmltools, quarto, tinytex
-biocViews: Software
+biocViews: Software, Infrastructure, ReportWriting
 License: Artistic-2.0
 VignetteBuilder: knitr, BiocStyle
 SystemRequirements: Quarto command line tool (optional; needed to build

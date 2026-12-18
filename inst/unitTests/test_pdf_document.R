@@ -48,20 +48,15 @@ test_pdf_document_uncaptioned_table <- function() {
       '| SPSS      | `haven::read_spss()`   |',
       '| xls/xlsx  | `readxl::read_excel()` |'
     )
-    filename <- tempfile(fileext = ".Rmd")
+    ## Render inside its own directory: given an output_file elsewhere, rmarkdown
+    ## hands LaTeX an absolute path, and on Windows the "~" of an 8.3 temp path
+    ## (C:\Users\RUNNER~1) is an active character to TeX.
+    dir <- tempfile(); dir.create(dir)
+    filename <- file.path(dir, "uncaptioned.Rmd")
     writeLines(rmd, filename)
-    output_file <- tempfile(fileext = ".pdf")
-    tryCatch(
-      rmarkdown::render(filename, output_file = output_file, quiet = TRUE,
-                        clean = FALSE),
-      error = function(e) {
-        logs <- list.files(dirname(filename), "[.]log$", full.names = TRUE)
-        for (log in logs)
-          message("==> ", log, "\n", paste(tail(readLines(log), 60), collapse = "\n"))
-        stop(engine, ": ", conditionMessage(e), call. = FALSE)
-      })
+    output_file <- rmarkdown::render(filename, quiet = TRUE)
     checkTrue(file.exists(output_file), engine)
-    unlink(c(filename, output_file))
+    unlink(dir, recursive = TRUE)
   }
 }
 

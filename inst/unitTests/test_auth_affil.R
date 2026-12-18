@@ -97,7 +97,8 @@
         return(invisible())
     }
     checkTrue(grepl(pattern, txt, perl = TRUE),
-              msg = sprintf("PDF text %s (pattern: %s)", what, pattern))
+              msg = sprintf("PDF text %s (pattern: %s; text: %s)", what, pattern,
+                            substr(txt, 1, 400)))
 }
 
 ## parse_auth_affil() --------------------------------------------------------

@@ -51,7 +51,14 @@ test_pdf_document_uncaptioned_table <- function() {
     filename <- tempfile(fileext = ".Rmd")
     writeLines(rmd, filename)
     output_file <- tempfile(fileext = ".pdf")
-    rmarkdown::render(filename, output_file = output_file, quiet = TRUE)
+    tryCatch(
+      rmarkdown::render(filename, output_file = output_file, quiet = TRUE),
+      error = function(e) {
+        log <- sub("[.]Rmd$", ".log", filename)
+        if (file.exists(log))
+          message(paste(tail(readLines(log), 40), collapse = "\n"))
+        stop(engine, ": ", conditionMessage(e), call. = FALSE)
+      })
     checkTrue(file.exists(output_file), engine)
     unlink(c(filename, output_file))
   }

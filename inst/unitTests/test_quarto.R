@@ -136,6 +136,8 @@ test_quarto_html_parity <- function() {
 }
 
 test_quarto_pdf_parity <- function() {
+    if (!nzchar(Sys.getenv("PDFLATEX", Sys.which("pdflatex"))))
+        DEACTIVATED("pdflatex: command not found")
     reason <- .quarto_skip_reason()
     if (!is.null(reason))
         DEACTIVATED(reason)

@@ -1,4 +1,6 @@
 test_pdf_document <- function() {
+  if (!nzchar(Sys.getenv("PDFLATEX", Sys.which("pdflatex"))))
+    DEACTIVATED("pdflatex: command not found")
   filename <- rmarkdown::draft(tempfile(fileext = ".Rmd"), edit = FALSE,
                                template="pdf_document", package = "BiocStyle")
   lines <- BiocStyle:::readUTF8(filename)
@@ -20,6 +22,8 @@ test_pdf_document_uncaptioned_table <- function() {
   ##
   ## The inline code in the table also checks that soul's highlighting does
   ## not loop forever inside a longtable cell, with any LaTeX engine.
+  if (!nzchar(Sys.getenv("PDFLATEX", Sys.which("pdflatex"))))
+    DEACTIVATED("pdflatex: command not found")
   for (engine in c("pdflatex", "lualatex")) {
     rmd <- c(
       '---',
@@ -54,6 +58,8 @@ test_pdf_document_csl_citation <- function() {
   ## CSLReferences environment. The frozen pandoc-2.8 template only defined
   ## the older environment, so any PDF with a CSL bibliography failed with
   ## "Undefined control sequence \citeproc" or "Lonely \item".
+  if (!nzchar(Sys.getenv("PDFLATEX", Sys.which("pdflatex"))))
+    DEACTIVATED("pdflatex: command not found")
   dir <- tempfile(); dir.create(dir)
   writeLines(c(
     "@book{xie2018,",
@@ -101,6 +107,8 @@ test_pdf_document_output_file <- function() {
   ## code (and the author affiliations) used to live in the post-processor, so
   ## inline code with spaces failed with "Package soul Error: Reconstruction
   ## failed." and the affiliations were never inserted.
+  if (!nzchar(Sys.getenv("PDFLATEX", Sys.which("pdflatex"))))
+    DEACTIVATED("pdflatex: command not found")
   dir <- tempfile(); dir.create(dir)
   rmd <- file.path(dir, "inline.Rmd")
   writeLines(c(
@@ -145,6 +153,8 @@ test_pdf_document_output_file <- function() {
 
 test_pdf_document_keep_md <- function() {
   ## Regression test for https://github.com/Bioconductor/BiocStyle/issues/106
+  if (!nzchar(Sys.getenv("PDFLATEX", Sys.which("pdflatex"))))
+    DEACTIVATED("pdflatex: command not found")
   checkTrue(BiocStyle::pdf_document(keep_md = TRUE)$keep_md)
   checkTrue(!BiocStyle::pdf_document()$keep_md)
 

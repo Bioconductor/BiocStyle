@@ -7,5 +7,7 @@ test_maketitle <- function()
                       full.names = TRUE)
     fns <- list.files(".", all.files = TRUE)
     on.exit(file.remove(setdiff(list.files(".", all.files = TRUE), fns)))
-    for (rnw in lst) tools::texi2pdf(utils::Sweave(rnw), quiet = FALSE)
+    ## tinytex::latexmk(), unlike tools::texi2pdf(), installs missing LaTeX
+    ## packages on TinyTeX, as rmarkdown::render() does
+    for (rnw in lst) tinytex::latexmk(utils::Sweave(rnw))
 }

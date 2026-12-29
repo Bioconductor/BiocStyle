@@ -42,10 +42,11 @@ test_pdf_document_uncaptioned_table <- function() {
       '| SPSS      | `haven::read_spss()`   |',
       '| xls/xlsx  | `readxl::read_excel()` |'
     )
+    ## Without 'output_file': given a full path, bookdown::pdf_book() hands it to
+    ## LaTeX, which cannot read some of them on Windows
     filename <- tempfile(fileext = ".Rmd")
     writeLines(rmd, filename)
-    output_file <- tempfile(fileext = ".pdf")
-    rmarkdown::render(filename, output_file = output_file, quiet = TRUE)
+    output_file <- rmarkdown::render(filename, quiet = TRUE)
     checkTrue(file.exists(output_file), engine)
     unlink(c(filename, output_file))
   }

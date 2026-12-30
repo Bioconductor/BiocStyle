@@ -64,19 +64,10 @@
     grep('^<p class="author-', lines, value = TRUE)
 }
 
-.auth_affil_has_latex <- function() {
-    (requireNamespace("tinytex", quietly = TRUE) && tinytex::is_tinytex()) ||
-        nzchar(Sys.which("pdflatex"))
-}
-
 ## The \author, \affil and \setcounter{Maxaffil} lines of the LaTeX intermediate and the
 ## PDF text with whitespace collapsed (NULL without a text extractor), or NULL
 ## if there is no LaTeX installation.
 .auth_affil_pdf <- function(case) {
-    if (!.auth_affil_has_latex()) {
-        message("no LaTeX installation found, skipping PDF checks")
-        return(NULL)
-    }
     pdf <- .auth_affil_render(case, BiocStyle::pdf_document(keep_tex = TRUE))
     tex <- BiocStyle:::readUTF8(sub("[.]pdf$", ".tex", pdf))
     txt <- if (requireNamespace("pdftools", quietly = TRUE)) {
@@ -180,6 +171,7 @@ test_html_auth_affil_two_affiliations <- function() {
 ## PDF -----------------------------------------------------------------------
 
 test_pdf_auth_affil_single_author_list <- function() {
+    BiocStyle:::checkPdflatex()
     out <- .auth_affil_pdf("single_author_list")
     if (is.null(out)) return(invisible())
     checkIdentical(c("\\author{Ziyi Li}", "\\setcounter{Maxaffil}{\\maxdimen}",
@@ -189,6 +181,7 @@ test_pdf_auth_affil_single_author_list <- function() {
 }
 
 test_pdf_auth_affil_single_author_map <- function() {
+    BiocStyle:::checkPdflatex()
     out <- .auth_affil_pdf("single_author_map")
     if (is.null(out)) return(invisible())
     checkIdentical(c("\\author{Ziyi Li\\thanks{\\ttfamily zl@example.org}}",
@@ -200,6 +193,7 @@ test_pdf_auth_affil_single_author_map <- function() {
 }
 
 test_pdf_auth_affil_shared_affiliation <- function() {
+    BiocStyle:::checkPdflatex()
     out <- .auth_affil_pdf("shared_affiliation")
     if (is.null(out)) return(invisible())
     checkIdentical(c(
@@ -212,6 +206,7 @@ test_pdf_auth_affil_shared_affiliation <- function() {
 }
 
 test_pdf_auth_affil_different_affiliations <- function() {
+    BiocStyle:::checkPdflatex()
     out <- .auth_affil_pdf("different_affiliations")
     if (is.null(out)) return(invisible())
     checkIdentical(c(
@@ -225,6 +220,7 @@ test_pdf_auth_affil_different_affiliations <- function() {
 }
 
 test_pdf_auth_affil_two_affiliations <- function() {
+    BiocStyle:::checkPdflatex()
     out <- .auth_affil_pdf("two_affiliations")
     if (is.null(out)) return(invisible())
     checkIdentical(c("\\author[1,2]{Ann A}", "\\affil[1]{First Institute}",

@@ -48,11 +48,6 @@
     .golden_env$html
 }
 
-.golden_has_latex <- function() {
-    (requireNamespace("tinytex", quietly = TRUE) && tinytex::is_tinytex()) ||
-        nzchar(Sys.which("pdflatex"))
-}
-
 ## Text of a PDF with whitespace collapsed, or NULL if no extractor is
 ## available.
 .golden_pdf_text <- function(pdf) {
@@ -251,10 +246,7 @@ test_html_golden_css <- function() {
 ## PDF ----------------------------------------------------------------------
 
 test_pdf_golden <- function() {
-    if (!.golden_has_latex()) {
-        message("test_pdf_golden: no LaTeX installation found, skipping")
-        return(invisible())
-    }
+    BiocStyle:::checkPdflatex()
     out <- .golden_pdf()
     checkTrue(file.exists(out$pdf), msg = "PDF output exists")
     tex <- out$tex
@@ -305,7 +297,7 @@ test_pdf_golden <- function() {
 
 test_pdf_golden_subtitle_text <- function() {
     ## Regression test for #122
-    if (!.golden_has_latex()) return(invisible())
+    BiocStyle:::checkPdflatex()
     txt <- .golden_pdf()$text
     if (is.null(txt)) return(invisible())
     .golden_check_match("Structural Reference Document", txt,
@@ -314,7 +306,7 @@ test_pdf_golden_subtitle_text <- function() {
 
 test_pdf_golden_citations <- function() {
     ## Regression test for #94 (pandoc >= 3.1.8 citeproc output)
-    if (!.golden_has_latex()) return(invisible())
+    BiocStyle:::checkPdflatex()
     txt <- .golden_pdf()$text
     if (!is.null(txt))
         .golden_check_match("Delta", txt, "PDF text citation", fixed = TRUE)

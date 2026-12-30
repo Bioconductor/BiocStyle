@@ -1,7 +1,6 @@
 test_maketitle <- function()
 {
-    if (!nzchar(Sys.getenv("PDFLATEX", Sys.which("pdflatex"))))
-        DEACTIVATED("pdflatex: command not found")
+    BiocStyle:::checkPdflatex()
     dir <- system.file("unitTests", "cases", package = "BiocStyle")
     lst <- list.files(dir, pattern = "^maketitle_test_[0-9]*[.]Rnw$",
                       full.names = TRUE)

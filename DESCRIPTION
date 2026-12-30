@@ -3,7 +3,7 @@ Title: Standard styles for vignettes and other Bioconductor documents
 Description: Provides standard formatting styles for Bioconductor PDF
     and HTML documents. Package vignettes illustrate use and
     functionality.
-Version: 2.43.3
+Version: 2.43.4
 Authors@R:
 	c(person("Bioconductor Package Maintainer", role = "cre",
 	         email = "maintainer@bioconductor.org"),

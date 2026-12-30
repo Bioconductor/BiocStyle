@@ -1,48 +1,100 @@
-# TeX Live packages needed to build BiocStyle PDF documents
-# (BiocStyle::pdf_document and BiocStyle::latex for Sweave/knitr .Rnw).
-# One TeX Live (tlmgr) package name per line; '#' starts a comment.
-# Install them with, e.g.,
-#   pkgs <- readLines(system.file("resources", "tex", "required-packages.txt",
-#                                 package = "BiocStyle"))
-#   pkgs <- trimws(sub("#.*", "", pkgs))
-#   tinytex::tlmgr_install(pkgs[nzchar(pkgs)])
+## TeX Live packages required for a full check of R package 'BiocStyle'
 
-# Loaded by Bioconductor.sty
-bera        # beramono
+## For texi2dvi
+bibtex
+latex-bin # latex, pdflatex
+makeindex
+tex
+
+## For Rd.sty (manual) or Sweave.sty (vignettes)
+## (keep synced with latest R, currently version 4.7)
+amsmath
+amsfonts # amssymb.sty, eucal.sty
+bera # beramono.sty
+fancyvrb
+graphics # color.sty, graphicx.sty
+hyperref
+iftex
+inconsolata # zi4.sty
+jknapltx # mathrsfs.sty
+latex # alltt.sty, fontenc.sty, ifthen.sty, textcomp.sty
+lm # lmodern.sty
+psnfss # times.sty
+times # ptmb8t.tfm, ptmr8c.tfm, ptmr8t.tfm, ptmri8t.tfm, ptmro8t.tfm
+tools # bm.sty, longtable.sty, verbatim.sty
+url
+xkeyval
+
+## For Bioconductor.sty
+amsfonts # cmex7.tfm
+bera # beramono.sty
 caption
 changepage
+dvips # 8r.enc
+ec # ectt1000.tfm
 enumitem
 etoolbox
 fancyhdr
 footmisc
 framed
 geometry
-graphics    # graphicx
+graphics # graphicx.sty
+helvetic # phvr8t.tfm
 hyperref
-latex       # fontenc, ifthen
+latex # fontenc.sty, ifthen.sty
 marginfix
 mathtools
 nowidow
 parnotes
 parskip
 placeins
-preprint    # authblk
+preprint # authblk.sty
+psnfss # "ecrm1000 at 600"
 ragged2e
 soul
-titlesec    # titlesec, titletoc
+titlesec # titletoc.sty
 xcolor
 xstring
 
-# Loaded by the BiocStyle::pdf_document LaTeX template
-titling
-
-# Figure cropping (crop = TRUE); also needs ghostscript
-pdfcrop
-
-# Loaded by Quarto's LaTeX template for the biocstyle-pdf Quarto format
-# (Quarto with TinyTeX can also install these on demand)
+## For pandoc template, from latest Pandoc User's Guide
+## (keep synced with latest pandoc, currently version 3.15)
+amsfonts
+amsmath
+babel
+biber
+biblatex
+bibtex
 bookmark
+booktabs
+cancel
+caption
+csquotes
+fancyvrb
 footnotehyper
-marginnote
-sidenotes
+framed
+geometry
+graphics # graphicx.sty
+iftex
+listings
+latex
+lm
+microtype
+multirow
+natbib
+parskip
+setspace
+soul
+tools # longtable.sty
+unicode-math
+upquote
+xcolor
 xurl
+
+## For compatibility with older R or pandoc
+## ## This list is empty for now, which is OK if we have a full TeX Live
+## ## installation or a writable TinyTeX installation, in the latter
+## ## case because by default tinytex::latexmk tries to install missing
+## ## packages on the fly.
+
+## For knitr::hook_pdfcrop
+pdfcrop

@@ -37,6 +37,6 @@ test_required_tex_packages_cover_Bioconductor_sty <- function() {
 
 test_required_tex_packages_cover_template_and_crop <- function() {
     pkgs <- .required_tex_packages()
-    ## titling is loaded by the pdf_document template, pdfcrop crops figures
-    checkTrue(all(c("titling", "pdfcrop") %in% pkgs))
+    ## multirow is loaded by the pdf_document template, pdfcrop crops figures
+    checkTrue(all(c("multirow", "pdfcrop") %in% pkgs))
 }

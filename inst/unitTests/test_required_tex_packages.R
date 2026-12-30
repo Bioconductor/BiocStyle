@@ -1,15 +1,8 @@
 ## inst/resources/tex/required-packages.txt lists the TeX Live packages that
 ## BiocStyle needs (#15). These tests keep it in sync with Bioconductor.sty.
 
-.required_tex_packages <- function() {
-    fl <- system.file("resources", "tex", "required-packages.txt",
-                      package = "BiocStyle")
-    pkgs <- trimws(sub("#.*", "", readLines(fl)))
-    pkgs[nzchar(pkgs)]
-}
-
 test_required_tex_packages_parse <- function() {
-    pkgs <- .required_tex_packages()
+    pkgs <- BiocStyle:::.tldepends
     checkTrue(length(pkgs) > 0L)
     checkTrue(!anyDuplicated(pkgs))
     ## one TeX Live package name per line
@@ -17,6 +10,7 @@ test_required_tex_packages_parse <- function() {
 }
 
 test_required_tex_packages_cover_Bioconductor_sty <- function() {
+    pkgs <- BiocStyle:::.tldepends
     sty <- readLines(BiocStyle:::bioconductor.sty)
     sty <- sub("%.*", "", sty)
     ## \RequirePackage[opts]{name}; options may span lines (hyperref)
@@ -29,14 +23,14 @@ test_required_tex_packages_cover_Bioconductor_sty <- function() {
     tl_name <- c(authblk = "preprint", beramono = "bera", fontenc = "latex",
                  graphicx = "graphics", ifthen = "latex", titletoc = "titlesec")
     tl <- ifelse(latex %in% names(tl_name), tl_name[latex], latex)
-    missing <- setdiff(tl, .required_tex_packages())
+    missing <- setdiff(tl, pkgs)
     checkIdentical(character(), missing,
                    paste("not in required-packages.txt:",
                          paste(missing, collapse = ", ")))
 }
 
 test_required_tex_packages_cover_template_and_crop <- function() {
-    pkgs <- .required_tex_packages()
+    pkgs <- BiocStyle:::.tldepends
     ## multirow is loaded by the pdf_document template, pdfcrop crops figures
     checkTrue(all(c("multirow", "pdfcrop") %in% pkgs))
 }

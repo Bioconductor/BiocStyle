@@ -1,4 +1,14 @@
 ## TeX Live packages required for a full check of R package 'BiocStyle'
+##
+##
+## This file is processed at load time assuming that lines have the form
+##
+##     [whitespace][package name][whitespace][comment]
+##
+## where every component is optional and '#' starts a comment.
+## The resulting list is available as BiocStyle:::.tldepends.
+##
+##
 
 ## For texi2dvi
 bibtex

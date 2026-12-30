@@ -4,24 +4,33 @@ Description: Provides standard formatting styles for Bioconductor PDF
     and HTML documents. Package vignettes illustrate use and
     functionality.
 Version: 2.42.2
-Authors@R: c(
-        person("Andrzej", "Oleś", role = "aut",
-            comment = c(ORCID = "0000-0003-0285-2787")
-        ), 
-        person("Mike", "Smith", role = "ctb",
-            comment = c(ORCID = "0000-0002-7800-3848")
-        ),
-        person("Martin", "Morgan", role = "ctb"),
-        person("Wolfgang", "Huber", role = "ctb"),
-        person("Bioconductor Package Maintainer", role = "cre",
-            email = "maintainer@bioconductor.org")
-        )
-Imports: bookdown, knitr (>= 1.30), rmarkdown (>= 1.2), stats, utils, yaml,
-    BiocManager
-Suggests: BiocGenerics, RUnit, htmltools
+Authors@R:
+	c(person("Bioconductor Package Maintainer", role = "cre",
+	         email = "maintainer@bioconductor.org"),
+	  person("Andrzej", "Oleś", role = "aut",
+	         comment = c(ORCID = "0000-0003-0285-2787")),
+	  person("Mike", "Smith", role = "ctb",
+	         comment = c(ORCID = "0000-0002-7800-3848")),
+	  person("Martin", "Morgan", role = "ctb"),
+	  person("Wolfgang", "Huber", role = "ctb"))
+Imports:
+	BiocManager,
+	bookdown,
+	knitr (>= 1.30),
+	rmarkdown (>= 1.2),
+	stats,
+	utils,
+	yaml
+Suggests:
+	BiocGenerics,
+	RUnit (>= 0.4.0),
+	magick
+VignetteBuilder:
+	BiocStyle,
+	knitr,
+	rmarkdown
 biocViews: Software
 License: Artistic-2.0
-VignetteBuilder: knitr
 Encoding: UTF-8
 URL: https://github.com/Bioconductor/BiocStyle
 BugReports: https://github.com/Bioconductor/BiocStyle/issues

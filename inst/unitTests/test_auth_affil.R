@@ -87,8 +87,13 @@
         message("no pdftools or pdftotext, skipping PDF text check: ", what)
         return(invisible())
     }
+    ## GH#134: text extractors differ in emitted non-word characters,
+    ## sometimes dropping them, so match loosely
+    pattern <- gsub("\\W+", "\\W*", pattern, fixed = TRUE)
+    pattern <- gsub(" ", "\\s*", pattern, fixed = TRUE)
     checkTrue(grepl(pattern, txt, perl = TRUE),
-              msg = sprintf("PDF text %s (pattern: %s)", what, pattern))
+              msg = sprintf("PDF text %s (pattern: %s; text: %s)",
+                            what, pattern, substr(txt, 1L, 400L)))
 }
 
 ## parse_auth_affil() --------------------------------------------------------

@@ -42,8 +42,13 @@ test_pdf_document_uncaptioned_table <- function() {
     )
     filename <- tempfile(fileext = ".Rmd")
     writeLines(rmd, filename)
+    if (FALSE) {
+    ## GH#134: 'output_file' could contain TeX active characters
     output_file <- tempfile(fileext = ".pdf")
     rmarkdown::render(filename, output_file = output_file, quiet = TRUE)
+    } else {
+    output_file <- rmarkdown::render(filename, quiet = TRUE)
+    }
     checkTrue(file.exists(output_file), engine)
     unlink(c(filename, output_file))
   }

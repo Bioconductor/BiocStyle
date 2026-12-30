@@ -86,6 +86,22 @@ loadBioconductorStyleFile <- function(file, opts=NULL) {
           sub(".sty$", "", file))
 }
 
+tryTlmgrInstallPackages <-
+function (packages = .tldepends)
+{
+    tlmgr <- Sys.getenv("TLMGR", Sys.which("tlmgr"))
+    if (!nzchar(tlmgr)) {
+        ## TeX distribution does not exist or it is, e.g., MiKTeX
+        message("tlmgr: command not found")
+        127L
+    }
+    else if (file.access(tlmgr, 2L) != 0L) {
+        message("tlmgr: installation location not writable")
+        127L
+    }
+    else system2(tlmgr, c("install", packages))
+}
+
 checkPdflatex <-
 function ()
 {

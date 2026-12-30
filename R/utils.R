@@ -102,6 +102,17 @@ function (packages = .tldepends)
     else system2(tlmgr, c("install", packages))
 }
 
+checkPdflatex <-
+function ()
+{
+    if (!nzchar(Sys.getenv("PDFLATEX", Sys.which("pdflatex")))) {
+        if (requireNamespace("RUnit", quietly = TRUE))
+            RUnit::DEACTIVATED("pdflatex: command not found")
+        else stop("pdflatex: command not found")
+    }
+    NULL
+}
+
 copyResource <- function(file, dir) {
   filename <- basename(file)
   file.copy(file, file.path(dir, filename))

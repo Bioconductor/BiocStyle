@@ -3,7 +3,8 @@ Title: Standard styles for vignettes and other Bioconductor documents
 Description: Provides standard formatting styles for Bioconductor PDF
     and HTML documents. Package vignettes illustrate use and
     functionality.
-Version: 2.42.2
+Version: 2.42.3
+Date: 2026-12-30
 Authors@R:
 	c(person("Bioconductor Package Maintainer", role = "cre",
 	         email = "maintainer@bioconductor.org"),
@@ -34,5 +35,4 @@ License: Artistic-2.0
 Encoding: UTF-8
 URL: https://github.com/Bioconductor/BiocStyle
 BugReports: https://github.com/Bioconductor/BiocStyle/issues
-Date: 2025-08-01
 Config/roxygen2/version: 8.1.2

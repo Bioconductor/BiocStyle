@@ -101,10 +101,11 @@ xcolor
 xurl
 
 ## For compatibility with older R or pandoc
-## ## This list is empty for now, which is OK if we have a full TeX Live
+## ## The list may be incomplete, which is OK if we have a full TeX Live
 ## ## installation or a writable TinyTeX installation, in the latter
 ## ## case because by default tinytex::latexmk tries to install missing
 ## ## packages on the fly.
+titling
 
 ## For knitr::hook_pdfcrop
 pdfcrop
